@@ -1,11 +1,17 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Autorização Digital - GEADSA NO PARQUE</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
     <style>
-        /* Estilos Globais e da Landing Page */
         :root {
             --primary-color: #1e3a8a;
             --primary-hover: #1d4ed8;
@@ -37,7 +43,9 @@ html_content = """<!DOCTYPE html>
             background: var(--card-background);
             padding: 30px;
             border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            box-shadow:
+                0 4px 6px -1px rgb(0 0 0 / 0.1),
+                0 2px 4px -2px rgb(0 0 0 / 0.1);
         }
 
         .header-banner {
@@ -182,7 +190,6 @@ html_content = """<!DOCTYPE html>
             background-color: #15803d;
         }
 
-        /* Modal de Instruções Pós-Assinatura */
         .modal {
             display: none;
             position: fixed;
@@ -190,7 +197,7 @@ html_content = """<!DOCTYPE html>
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
             align-items: center;
             justify-content: center;
             z-index: 1000;
@@ -200,11 +207,13 @@ html_content = """<!DOCTYPE html>
         .modal-content {
             background: white;
             padding: 25px;
-            border-radius: 10px;
+            border-radius: 16px;
             max-width: 500px;
             width: 100%;
             text-align: center;
             box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-content h3 {
@@ -232,87 +241,159 @@ html_content = """<!DOCTYPE html>
             gap: 8px;
         }
 
-        /* Estilos de Impressão / Geração do Documento Oficial */
         #documento-oficial {
             display: none;
+            width: 900px;
+            background: white;
+            color: black;
+            padding: 30px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
         }
 
-        @media print {
+        .print-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .print-header h2 {
+            font-size: 14pt;
+            margin-bottom: 3px;
+            font-weight: bold;
+        }
+
+        .print-header h3 {
+            font-size: 12pt;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .print-header p {
+            font-size: 11pt;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .print-text {
+            text-align: justify;
+            margin-bottom: 20px;
+            text-indent: 40px;
+        }
+
+        .print-info-block {
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .print-info-item {
+            margin-bottom: 8px;
+        }
+
+        .print-footer {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .print-signature-box {
+            margin: 40px auto 10px auto;
+            width: 80%;
+            border-top: 1px solid black;
+            padding-top: 5px;
+            font-weight: bold;
+        }
+
+        .digital-stamp {
+            border: 2px solid #1e3a8a;
+            color: #1e3a8a;
+            padding: 10px;
+            display: inline-block;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+            font-size: 9pt;
+            text-align: left;
+            border-radius: 4px;
+            background-color: #f8fafc;
+        }
+
+        @media (max-width: 768px) {
+
             body {
-                background: white;
-                color: black;
-                padding: 0;
+                padding: 8px;
             }
-            .container, .modal, #form-autorizacao {
-                display: none !important;
+
+            .container {
+                padding: 18px;
+                border-radius: 10px;
             }
-            #documento-oficial {
-                display: block !important;
-                padding: 30px;
-                font-family: 'Times New Roman', Times, serif;
-                font-size: 12pt;
+
+            .header-banner h1 {
+                font-size: 16px;
+                line-height: 1.4;
+            }
+
+            .header-banner h2 {
+                font-size: 14px;
+            }
+
+            .header-banner h3 {
+                font-size: 12px;
                 line-height: 1.5;
             }
-            .print-header {
-                text-align: center;
-                margin-bottom: 30px;
+
+            .event-info {
+                font-size: 13px;
             }
-            .print-header h2 {
-                font-size: 14pt;
-                margin-bottom: 3px;
-                font-weight: bold;
+
+            .form-group.row {
+                flex-direction: column;
+                gap: 10px;
             }
-            .print-header h3 {
-                font-size: 12pt;
-                margin-bottom: 5px;
-                font-weight: bold;
+
+            input[type="text"],
+            input[type="date"],
+            input[type="tel"] {
+                font-size: 16px;
+                padding: 12px;
             }
-            .print-header p {
-                font-size: 11pt;
-                font-weight: bold;
-                text-transform: uppercase;
+
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
             }
-            .print-text {
-                text-align: justify;
-                margin-bottom: 20px;
-                text-indent: 40px;
+
+            .btn-submit {
+                font-size: 16px;
+                padding: 16px;
+                border-radius: 10px;
             }
-            .print-info-block {
-                margin-top: 20px;
-                margin-bottom: 30px;
+
+            .modal-content {
+                padding: 20px;
             }
-            .print-info-item {
-                margin-bottom: 8px;
+
+            .btn-modal {
+                width: 100%;
+                justify-content: center;
+                margin-top: 10px;
             }
-            .print-footer {
-                text-align: center;
-                margin-top: 50px;
+
+            .signature-area {
+                padding: 15px;
             }
-            .print-signature-box {
-                margin: 40px auto 10px auto;
-                width: 80%;
-                border-top: 1px solid black;
-                padding-top: 5px;
-                font-weight: bold;
-            }
-            .digital-stamp {
-                border: 2px solid #1e3a8a;
-                color: #1e3a8a;
-                padding: 10px;
-                display: inline-block;
-                margin-top: 20px;
-                font-family: Arial, sans-serif;
-                font-size: 9pt;
-                text-align: left;
-                border-radius: 4px;
-                background-color: #f8fafc;
+
+            #documento-oficial {
+                width: 900px;
             }
         }
     </style>
+
 </head>
+
 <body>
 
     <div class="container" id="form-autorizacao">
+
         <div class="header-banner">
             <h1>Igreja Evangélica ADSA Brasil – Congregação Chácara Florida</h1>
             <h2>Departamento de Adolescentes (GEADSA)</h2>
@@ -321,30 +402,37 @@ html_content = """<!DOCTYPE html>
 
         <div class="event-info">
             <strong>Informações do Evento:</strong>
+
             <p>📍 <strong>Evento:</strong> GEADSA NO PARQUE</p>
+
             <p>📅 <strong>Data/Hora:</strong> Sábado, 30 de Maio de 2026 às 10h00</p>
+
             <p>🌳 <strong>Local:</strong> Parque Villa-Lobos (São Paulo - SP)</p>
+
             <p>⚠️ <em>Preenchimento obrigatório pelos pais ou responsável legal para a participação do menor.</em></p>
         </div>
 
         <form id="cadastroForm" onsubmit="processarAssinatura(event)">
-            
+
             <div class="section-title">Dados do Responsável Legal</div>
-            
+
             <div class="form-group">
                 <label for="resp_nome">Nome Completo do Responsável:</label>
                 <input type="text" id="resp_nome" required placeholder="Ex: Maria Silva dos Santos">
             </div>
 
             <div class="form-group row">
+
                 <div class="col">
                     <label for="resp_rg">RG:</label>
                     <input type="text" id="resp_rg" required placeholder="00.000.000-0">
                 </div>
+
                 <div class="col">
                     <label for="resp_cpf">CPF:</label>
                     <input type="text" id="resp_cpf" required placeholder="000.000.000-00">
                 </div>
+
             </div>
 
             <div class="form-group">
@@ -360,34 +448,65 @@ html_content = """<!DOCTYPE html>
             </div>
 
             <div class="form-group row">
+
                 <div class="col">
                     <label for="menor_nasc">Data de Nascimento:</label>
                     <input type="date" id="menor_nasc" required>
                 </div>
+
                 <div class="col">
                     <label for="menor_rg">RG do Menor (Se houver):</label>
                     <input type="text" id="menor_rg" placeholder="Opcional">
                 </div>
+
             </div>
 
             <div class="section-title">Informações Médicas Relevantes</div>
 
             <div class="form-group">
+
                 <label>O menor possui alguma alergia ou restrição médica?</label>
+
                 <div class="radio-group">
-                    <label class="radio-option"><input type="radio" name="alergia" value="Não" checked onclick="toggleMed('alergia_detalhe', false)"> Não</label>
-                    <label class="radio-option"><input type="radio" name="alergia" value="Sim" onclick="toggleMed('alergia_detalhe', true)"> Sim</label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="alergia" value="Não" checked onclick="toggleMed('alergia_detalhe', false)">
+                        Não
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="alergia" value="Sim" onclick="toggleMed('alergia_detalhe', true)">
+                        Sim
+                    </label>
+
                 </div>
-                <input type="text" id="alergia_detalhe" style="display:none; margin-top:10px;" placeholder="Qual alergia ou restrição?">
+
+                <input type="text" id="alergia_detalhe" style="display:none; margin-top:10px;"
+                    placeholder="Qual alergia ou restrição?">
+
             </div>
 
             <div class="form-group">
+
                 <label>Faz uso de medicamento contínuo?</label>
+
                 <div class="radio-group">
-                    <label class="radio-option"><input type="radio" name="medicamento" value="Não" checked onclick="toggleMed('med_detalhe', false)"> Não</label>
-                    <label class="radio-option"><input type="radio" name="medicamento" value="Sim" onclick="toggleMed('med_detalhe', true)"> Sim</label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="medicamento" value="Não" checked onclick="toggleMed('med_detalhe', false)">
+                        Não
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="medicamento" value="Sim" onclick="toggleMed('med_detalhe', true)">
+                        Sim
+                    </label>
+
                 </div>
-                <input type="text" id="med_detalhe" style="display:none; margin-top:10px;" placeholder="Qual medicamento e horários?">
+
+                <input type="text" id="med_detalhe" style="display:none; margin-top:10px;"
+                    placeholder="Qual medicamento e horários?">
+
             </div>
 
             <div class="form-group">
@@ -396,29 +515,54 @@ html_content = """<!DOCTYPE html>
             </div>
 
             <div class="signature-area">
+
                 <label class="checkbox-confirm">
+
                     <input type="checkbox" id="aceite_termo" required>
-                    <span>Declaro que sou o responsável legal pelo menor acima qualificado, dou fé de que as informações são a expressão da verdade e <strong>ASSINO DIGITALMENTE</strong> este termo de autorização em conformidade com as diretrizes eclesiásticas da ADSA Brasil, sob o Horário Oficial de Brasília (GMT-3).</span>
+
+                    <span>
+                        Declaro que sou o responsável legal pelo menor acima qualificado,
+                        dou fé de que as informações são verdadeiras e
+                        <strong>ASSINO DIGITALMENTE</strong>
+                        este termo.
+                    </span>
+
                 </label>
+
             </div>
 
-            <button type="submit" class="btn-submit">Gerar Autorização & Assinar Digitalmente</button>
+            <button type="submit" class="btn-submit">
+                Gerar Autorização & Assinar Digitalmente
+            </button>
+
         </form>
+
     </div>
 
     <div class="modal" id="modalSucesso">
+
         <div class="modal-content">
+
             <h3>🎉 Autorização Assinada com Sucesso!</h3>
-            <p>O documento preenchido foi gerado. A janela de impressão do seu dispositivo se abrirá a seguir para você <strong>Salvar como PDF</strong>.</p>
-            <p><strong>Após salvar o PDF</strong>, clique no botão verde abaixo para abrir o WhatsApp do líder <strong>Henrique</strong> e enviar o arquivo anexo.</p>
-            <button class="btn-modal" onclick="abrirWhatsappLider()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.948 0c3.179.001 6.164 1.24 8.413 3.488 2.25 2.248 3.486 5.233 3.486 8.417 0 6.59-5.338 11.937-11.887 11.937-2.006-.001-3.974-.507-5.722-1.474L0 24zm6.59-2.274c1.66.983 3.296 1.498 4.933 1.499 5.385 0 9.764-4.381 9.768-9.767.002-2.608-1.012-5.059-2.859-6.907C16.583 4.704 14.135 3.69 11.53 3.692c-5.386 0-9.765 4.382-9.77 9.769-.001 1.742.473 3.442 1.373 4.954l-.996 3.633 3.72-.976zm11.37-5.41c-.29-.145-1.716-.847-1.982-.944-.265-.097-.459-.145-.653.145-.193.29-.75.944-.919 1.139-.17.194-.339.217-.629.072-2.825-1.413-4.673-3.007-5.56-4.529-.234-.402-.023-.62.178-.82.18-.18.39-.454.58-.681.19-.227.253-.388.379-.648.127-.26.063-.487-.032-.681-.095-.194-.653-1.573-.895-2.153-.235-.567-.475-.49-.653-.499-.168-.008-.362-.01-.555-.01-.194 0-.509.073-.775.36-.266.29-1.015.992-1.015 2.42 0 1.427 1.039 2.808 1.184 3.002.145.194 2.045 3.123 4.954 4.381.692.3 1.232.479 1.654.613.695.221 1.33.19 1.83.115.558-.084 1.716-.7 1.961-1.374.245-.674.245-1.25.172-1.374-.074-.124-.267-.197-.557-.342z"/></svg>
-                Enviar PDF para Henrique
+
+            <p>
+                A autorização foi gerada automaticamente no seu dispositivo.
+            </p>
+
+            <p>
+                Agora você pode compartilhar diretamente com o líder Henrique.
+            </p>
+
+            <button class="btn-modal" onclick="compartilharWhatsapp()">
+                Compartilhar no WhatsApp
             </button>
+
         </div>
+
     </div>
 
     <div id="documento-oficial">
+
         <div class="print-header">
             <h2>IGREJA EVANGÉLICA ADSA BRASIL – CONGREGAÇÃO CHÁCARA FLORIDA</h2>
             <h3>DEPARTAMENTO DE ADOLESCENTES (GEADSA)</h3>
@@ -426,158 +570,272 @@ html_content = """<!DOCTYPE html>
         </div>
 
         <div class="print-text">
-            Eu, <strong id="p_resp_nome">_____________________________________________________</strong>, 
-            portador(a) do RG nº <strong id="p_resp_rg">__________________</strong> e CPF nº <strong id="p_resp_cpf">__________________</strong>, 
-            residente e domiciliado(a) à <strong id="p_resp_endereco">____________________________________________________________________</strong>, 
-            na qualidade de PAI, MÃE OU RESPONSÁVEL LEGAL, pelo menor de idade abaixo qualificado:
+            Eu, <strong id="p_resp_nome"></strong>,
+            portador(a) do RG nº <strong id="p_resp_rg"></strong>
+            e CPF nº <strong id="p_resp_cpf"></strong>,
+            residente à <strong id="p_resp_endereco"></strong>,
+            autorizo o(a) menor abaixo:
         </div>
 
         <div class="print-info-block">
-            <div class="print-info-item"><strong>Nome do(a) Filho(a)/Menor:</strong> <span id="p_menor_nome">___________________________________________________</span></div>
-            <div class="print-info-item"><strong>Data de Nascimento:</strong> <span id="p_menor_nasc">__/___/____</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>RG (se houver):</strong> <span id="p_menor_rg">_____________________________</span></div>
-        </div>
 
-        <div class="print-text">
-            <strong>AUTORIZO</strong> expressamente o(a) referido(a) menor a participar do evento externo intitulado <strong>"GEADSA NO PARQUE"</strong>, a realizar-se nas dependências do Parque Villa-Lobos, situado na Capital de São Paulo, no dia <strong>30 de maio de 2026 (Sábado)</strong>, com início previsto para as <strong>10h00</strong>.
-        </div>
+            <div class="print-info-item">
+                <strong>Nome:</strong>
+                <span id="p_menor_nome"></span>
+            </div>
 
-        <div class="print-text">
-            Declaro estar ciente de que o evento consistirá em atividades de comunhão, louvor, piquenique e diversão ao ar livre, sendo integralmente supervisionado pela liderança de adolescentes da ADSA Brasil Chácara Florida, sob a responsabilidade geral dos Pastores Dirigentes Locais.
+            <div class="print-info-item">
+                <strong>Nascimento:</strong>
+                <span id="p_menor_nasc"></span>
+            </div>
+
+            <div class="print-info-item">
+                <strong>RG:</strong>
+                <span id="p_menor_rg"></span>
+            </div>
+
         </div>
 
         <div class="print-info-block">
-            <div class="print-info-item"><strong>INFORMAÇÕES MÉDICAS RELEVANTES:</strong></div>
-            <div class="print-info-item">O menor possui alguma alergia ou restrição médica? <span id="p_alergia"> ( ) Não ( ) Sim</span></div>
-            <div class="print-info-item">Faz uso de medicamento contínuo? <span id="p_medicamento"> ( ) Não ( ) Sim</span></div>
-            <div class="print-info-item"><strong>Telefone de Emergência dos Responsáveis:</strong> <span id="p_tel_emergencia">____________________________</span></div>
-        </div>
 
-        <div class="print-text">
-            Por ser a expressão da verdade, firmo a presente autorização.
+            <div class="print-info-item">
+                <strong>Alergia:</strong>
+                <span id="p_alergia"></span>
+            </div>
+
+            <div class="print-info-item">
+                <strong>Medicamento:</strong>
+                <span id="p_medicamento"></span>
+            </div>
+
+            <div class="print-info-item">
+                <strong>Telefone:</strong>
+                <span id="p_tel_emergencia"></span>
+            </div>
+
         </div>
 
         <div class="print-footer">
-            <p>São Paulo, <span id="p_data_extenso">______ de ______________________ de 2026.</span></p>
-            
-            <div class="digital-stamp" id="carimbo_digital">
+
+            <p>
+                São Paulo,
+                <span id="p_data_extenso"></span>
+            </p>
+
+            <div class="digital-stamp">
+
                 🛡️ <strong>ASSINATURA DIGITAL REGISTRADA</strong><br>
-                <strong>Signatário:</strong> <span id="st_nome">Nome do Responsável</span><br>
-                <strong>CPF:</strong> <span id="st_cpf">000.000.000-00</span><br>
-                <strong>Data/Hora:</strong> <span id="st_data">28/05/2026 15:34:12</span> (Horário de Brasília / GMT-3)<br>
-                <strong>Status:</strong> Documento Autenticado via Protocolo Web-GEADSA
+
+                <strong>Signatário:</strong>
+                <span id="st_nome"></span><br>
+
+                <strong>CPF:</strong>
+                <span id="st_cpf"></span><br>
+
+                <strong>Data/Hora:</strong>
+                <span id="st_data"></span><br>
+
+                <strong>Status:</strong>
+                Documento autenticado via protocolo Web-GEADSA
+
             </div>
 
             <div class="print-signature-box">
-                Assinatura Eletrônica do Pai, Mãe ou Responsável Legal
+                Assinatura Eletrônica do Responsável Legal
             </div>
+
         </div>
+
     </div>
 
     <script>
-        // Função para mostrar/ocultar os campos de texto médico com base na seleção
+
         function toggleMed(fieldId, show) {
+
             document.getElementById(fieldId).style.display = show ? 'block' : 'none';
-            if(show) {
+
+            if (show) {
                 document.getElementById(fieldId).setAttribute('required', 'true');
             } else {
                 document.getElementById(fieldId).removeAttribute('required');
             }
         }
 
-        // Variável global para armazenar o nome do menor para a mensagem do WhatsApp
         let nomeDoMenorGlobal = "";
         let nomeDoResponsavelGlobal = "";
+        let imagemGeradaBlob = null;
 
         function processarAssinatura(event) {
+
             event.preventDefault();
 
-            // Captura de valores do formulário
             const respNome = document.getElementById('resp_nome').value;
             const respRg = document.getElementById('resp_rg').value;
             const respCpf = document.getElementById('resp_cpf').value;
             const respEndereco = document.getElementById('resp_endereco').value;
-            
+
             const menorNome = document.getElementById('menor_nome').value;
             const menorRg = document.getElementById('menor_rg').value || "Não informado";
-            
-            // Formatando data de nascimento do menor
+
             const menorNascRaw = document.getElementById('menor_nasc').value;
+
             const dataNascPartes = menorNascRaw.split('-');
-            const menorNascFormatado = `${dataNascPartes[2]}/${dataNascPartes[1]}/${dataNascPartes[0]}`;
+
+            const menorNascFormatado =
+                `${dataNascPartes[2]}/${dataNascPartes[1]}/${dataNascPartes[0]}`;
 
             nomeDoMenorGlobal = menorNome;
             nomeDoResponsavelGlobal = respNome;
 
-            // Informações médicas
-            const alergiaOpcao = document.querySelector('input[name="alergia"]:checked').value;
-            const alergiaDetalhe = document.getElementById('alergia_detalhe').value;
-            const alergiaTexto = alergiaOpcao === "Sim" ? `( X ) Sim: ${alergiaDetalhe}` : `( X ) Não ( ) Sim: ____________________`;
+            const alergiaOpcao =
+                document.querySelector('input[name="alergia"]:checked').value;
 
-            const medOpcao = document.querySelector('input[name="medicamento"]:checked').value;
-            const medDetalhe = document.getElementById('med_detalhe').value;
-            const medTexto = medOpcao === "Sim" ? `( X ) Sim: ${medDetalhe}` : `( X ) Não ( ) Sim: ____________________`;
+            const alergiaDetalhe =
+                document.getElementById('alergia_detalhe').value;
 
-            const telEmergencia = document.getElementById('tel_emergencia').value;
+            const alergiaTexto =
+                alergiaOpcao === "Sim"
+                    ? alergiaDetalhe
+                    : "Não";
 
-            // Gerar Data e Hora Atual em GMT-3 (São Paulo)
+            const medOpcao =
+                document.querySelector('input[name="medicamento"]:checked').value;
+
+            const medDetalhe =
+                document.getElementById('med_detalhe').value;
+
+            const medTexto =
+                medOpcao === "Sim"
+                    ? medDetalhe
+                    : "Não";
+
+            const telEmergencia =
+                document.getElementById('tel_emergencia').value;
+
             const agora = new Date();
-            // Ajuste nativo de fuso horário brasileiro se necessário, ou formatação local padrão do navegador
-            const opçõesData = { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' };
-            const opçõesHora = { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' };
-            
-            const dataGmt3 = agora.toLocaleDateString('pt-BR', opçõesData);
-            const horaGmt3 = agora.toLocaleTimeString('pt-BR', opçõesHora);
 
-            // Mês por extenso para a linha de data padrão
-            const meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
-            const diaAtual = agora.toLocaleDateString('pt-BR', {timeZone: 'America/Sao_Paulo', day: '2-digit'});
-            const mesAtual = meses[parseInt(agora.toLocaleDateString('pt-BR', {timeZone: 'America/Sao_Paulo', month: '2-digit'})) - 1];
-            const anoAtual = agora.toLocaleDateString('pt-BR', {timeZone: 'America/Sao_Paulo', year: 'numeric'});
+            const dataAtual =
+                agora.toLocaleDateString('pt-BR', {
+                    timeZone: 'America/Sao_Paulo'
+                });
 
-            // Preenchendo o documento oculto de impressão
+            const horaAtual =
+                agora.toLocaleTimeString('pt-BR', {
+                    timeZone: 'America/Sao_Paulo'
+                });
+
             document.getElementById('p_resp_nome').innerText = respNome;
             document.getElementById('p_resp_rg').innerText = respRg;
             document.getElementById('p_resp_cpf').innerText = respCpf;
             document.getElementById('p_resp_endereco').innerText = respEndereco;
-            
+
             document.getElementById('p_menor_nome').innerText = menorNome;
             document.getElementById('p_menor_nasc').innerText = menorNascFormatado;
             document.getElementById('p_menor_rg').innerText = menorRg;
-            
+
             document.getElementById('p_alergia').innerText = alergiaTexto;
             document.getElementById('p_medicamento').innerText = medTexto;
             document.getElementById('p_tel_emergencia').innerText = telEmergencia;
-            
-            document.getElementById('p_data_extenso').innerText = `${diaAtual} de ${mesAtual} de ${anoAtual}`;
 
-            // Preenchendo o Carimbo Digital de Assinatura
+            document.getElementById('p_data_extenso').innerText = dataAtual;
+
             document.getElementById('st_nome').innerText = respNome;
             document.getElementById('st_cpf').innerText = respCpf;
-            document.getElementById('st_data').innerText = `${dataGmt3} às ${horaGmt3}`;
+            document.getElementById('st_data').innerText =
+                `${dataAtual} às ${horaAtual}`;
 
-            // Mostrar modal de instruções
-            document.getElementById('modalSucesso').style.display = 'flex';
-
-            // Executar o comando de impressão do navegador para gerar o PDF automaticamente
-            setTimeout(() => {
-                window.print();
-            }, 800);
+            gerarImagemDocumento();
         }
 
-        function abrirWhatsappLider() {
-            const telefoneLider = "5511998312575"; // Henrique
-            const mensagem = `Olá Henrique! Aqui é o(a) ${nomeDoResponsavelGlobal}. Acabei de assinar digitalmente a autorização do(a) meu(minha) filho(a) ${nomeDoMenorGlobal} para o evento GEADSA NO PARQUE. Estou enviando em anexo o PDF que foi gerado pelo sistema.`;
-            const mensagemCodificada = encodeURIComponent(mensagem);
-            
-            // Abre o link do WhatsApp
-            window.open(`https://api.whatsapp.com/send?phone=${telefoneLider}&text=${mensagemCodificada}`, '_blank');
+        async function gerarImagemDocumento() {
+
+            const documento =
+                document.getElementById('documento-oficial');
+
+            documento.style.display = 'block';
+
+            try {
+
+                const canvas = await html2canvas(documento, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: "#ffffff"
+                });
+
+                canvas.toBlob(async function (blob) {
+
+                    imagemGeradaBlob = blob;
+
+                    const nomeArquivo =
+                        `Autorizacao_${nomeDoMenorGlobal.replace(/\s/g, '_')}.png`;
+
+                    const link = document.createElement('a');
+
+                    link.href = URL.createObjectURL(blob);
+
+                    link.download = nomeArquivo;
+
+                    link.click();
+
+                    document.getElementById('modalSucesso').style.display = 'flex';
+
+                }, 'image/png');
+
+            } catch (erro) {
+
+                console.error(erro);
+
+                alert("Erro ao gerar autorização.");
+
+            }
         }
+
+        async function compartilharWhatsapp() {
+
+            const telefoneLider = "5511998312575";
+
+            const mensagem =
+                `Olá Henrique!
+Aqui é ${nomeDoResponsavelGlobal}.
+
+Estou enviando a autorização do(a) ${nomeDoMenorGlobal} referente ao evento GEADSA NO PARQUE.`;
+
+            if (navigator.canShare && imagemGeradaBlob) {
+
+                const arquivo = new File(
+                    [imagemGeradaBlob],
+                    `Autorizacao_${nomeDoMenorGlobal}.png`,
+                    { type: 'image/png' }
+                );
+
+                try {
+
+                    await navigator.share({
+                        title: 'Autorização GEADSA',
+                        text: mensagem,
+                        files: [arquivo]
+                    });
+
+                } catch (e) {
+
+                    console.log(e);
+
+                }
+
+            } else {
+
+                const mensagemCodificada =
+                    encodeURIComponent(mensagem);
+
+                window.open(
+                    `https://api.whatsapp.com/send?phone=${telefoneLider}&text=${mensagemCodificada}`,
+                    '_blank'
+                );
+            }
+        }
+
     </script>
+
 </body>
+
 </html>
-"""
-
-with open("autorizacao_geadsa_digital.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("Landing page file successfully generated.")
